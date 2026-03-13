@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  streamlit-chat:
+    build: .
+    container_name: streamlit_chat_app
+    ports:
+      - "8501:8501"
+    environment:
+      - LLM_BASE_URL=http://host.docker.internal:12434/engines/v1
+      - LLM_MODEL_NAME=ai/llama3.2
+    # extra_hosts enables host.docker.internal to resolve to the host machine's IP
+    # which lets the container talk to the LLM running on Docker Desktop / Host machine
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
